@@ -1,0 +1,11 @@
+# Used by Streamlit Community Cloud / Hugging Face Spaces for dashboard/app.py (it reads this
+# file before the repository's root requirements.txt, so torch and transformers are not installed).
+streamlit>=1.45
+pandas>=2.0
+pyarrow>=12
+numpy
+altair>=5
+scikit-learn  # pin to the version in the bundle's dashboard_bundle/versions.json to load the detector
+joblib
+requests
+huggingface_hub
