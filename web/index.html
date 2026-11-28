@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Anomaly Detection and Alert Triage · Results</title>
+<meta name="description" content="Results dashboard: DeepLog, LogRobust and a BERT-based transformer on HDFS and BGL, LLM log parsing, and LLM alert triage on ATLASv2 Sysmon data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Cpath d='M6 20h5l3-9 4 13 3-7h5' fill='none' stroke='%23F0A272' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#overview"><span class="logo" aria-hidden="true"></span>Log Anomaly Detection <span class="muted">&amp; Alert Triage</span></a>
+    <nav aria-label="Sections">
+      <a href="#rq1">Detection</a>
+      <a href="#rq2">Parsing</a>
+      <a href="#rq3">Triage</a>
+      <a href="#robustness">Robustness</a>
+      <a href="#method">Method</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main>
+<section id="overview" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">OTU MITS · Group 6 · OWASP A09:2025</p>
+    <h1>Contextual log anomaly detection and alert triage</h1>
+    <p class="lede">One pipeline from raw system logs to ranked, explained security alerts, evaluated under a protocol fixed before the experiments: chronological splits, deduplicated test sets, three seeds and paired 95% bootstrap intervals.</p>
+    <p class="authors">Aditya Varma Dantuluri · Chinonso Hillary Ugwuanyi · Philip Owusu-Afriyie</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section id="rq1" class="block">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">RQ1 · Detection</p>
+      <h2>Does a transformer beat DeepLog and LogRobust?</h2>
+      <p class="answer"><b>Yes.</b> The parser-free transformer is clearly best on both datasets on F1, AUPRC and false alarms. Dots are seed means; bars are 95% bootstrap intervals on the deduplicated test set.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Metric">
+      <button class="seg on" data-rq1="f1">F1</button>
+      <button class="seg" data-rq1="auprc">AUPRC</button>
+      <button class="seg" data-rq1="false_alarms_per_1k">False alarms / 1,000</button>
+      <label class="check"><input type="checkbox" id="rq1-sens"> Show sensitivity runs</label>
+    </div>
+    <div class="grid2" id="rq1-charts"></div>
+    <details class="tablebox"><summary>Table: detection on the deduplicated test sets</summary><div id="rq1-table"></div></details>
+  </div>
+</section>
+
+<section id="rq2" class="block alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">RQ2 · Parsing</p>
+      <h2>Does LLM parsing beat Drain?</h2>
+      <p class="answer"><b>On grouping, yes. On detection, no.</b> The local LLM groups 11.2M HDFS lines almost perfectly, but simple digit masking gets most of the way, and better templates did not produce better detectors.</p>
+    </div>
+    <div class="grid2">
+      <figure class="card">
+        <figcaption>Grouping accuracy, all 11.2M HDFS lines</figcaption>
+        <div id="rq2-group"></div>
+        <p class="note">Axis starts at 0.80.</p>
+      </figure>
+      <figure class="card">
+        <figcaption>Downstream F1 by parser <span class="controls inline" role="group" aria-label="Downstream view">
+          <button class="seg small on" data-rq2="HDFS|LogRobust+clip">HDFS LogRobust (stable)</button>
+          <button class="seg small" data-rq2="HDFS|DeepLog">HDFS DeepLog</button>
+          <button class="seg small" data-rq2="BGL|LogRobust">BGL LogRobust</button>
+          <button class="seg small" data-rq2="BGL|DeepLog">BGL DeepLog</button>
+        </span></figcaption>
+        <div id="rq2-down"></div>
+        <p class="note">Seed mean ± one standard deviation.</p>
+      </figure>
+    </div>
+    <details class="tablebox"><summary>Table: parsing accuracy on Loghub's 2,000-line samples</summary><div id="rq2-table"></div></details>
+  </div>
+</section>
+
+<section id="rq3" class="block">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">RQ3 · Triage</p>
+      <h2>Can LLM triage cut workload while keeping 95% of attacks?</h2>
+      <p class="answer"><b>No, not under the pre-registered protocol.</b> Cutoffs chosen on validation did not transfer to new attacks: detector rankings reviewed about 1% of items but caught about 55% of attacks, while the LLM alone kept every attack only by flagging everything.</p>
+    </div>
+    <div class="grid2 wide-left">
+      <figure class="card">
+        <figcaption>Test recall against share of items reviewed, at each ranking's validation cutoff</figcaption>
+        <div id="rq3-scatter"></div>
+        <p class="note">2,160 test items, 38 attacks (hand-checked labels). The shaded zone is the goal: at least 95% recall with less than the full workload. LLM and severity rule sit on the same point: they review everything.</p>
+      </figure>
+      <div class="stack">
+        <div class="card stat"><p class="stat-k">0.74%</p><p class="stat-l">LLM answers unparseable after one retry (target under 1%)</p></div>
+        <div class="card stat"><p class="stat-k">1.35%</p><p class="stat-l">Answers citing evidence not in the event (hallucination)</p></div>
+        <div class="card">
+          <p class="mini-h">Explanation ratings, 1 to 5</p>
+          <div id="rq3-ratings"></div>
+          <p class="note">Two blind passes by an LLM judge, not human raters (protocol D10).</p>
+        </div>
+      </div>
+    </div>
+    <details class="tablebox"><summary>Table: triage results by ranking</summary><div id="rq3-table"></div></details>
+  </div>
+</section>
+
+<section id="robustness" class="block alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Robustness · RQ1 and RQ2</p>
+      <h2>What happens when log lines change?</h2>
+      <p class="answer"><b>LogRobust holds up best; DeepLog collapses on HDFS.</b> 5, 10 and 20% of test lines were altered (insertions, deletions, replacements, swaps) and every saved model re-scored with its clean-validation settings.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Robustness view">
+      <button class="seg on" data-rob="detectors">Detectors (primary inputs)</button>
+      <button class="seg" data-rob="LogRobust">LogRobust by parser</button>
+      <button class="seg" data-rob="DeepLog">DeepLog by parser</button>
+    </div>
+    <div class="grid2" id="rob-charts"></div>
+    <p class="note center">F1 drop = altered minus clean. Bands are paired 95% intervals. One draw of alterations (seed 0).</p>
+  </div>
+</section>
+
+<section id="method" class="block">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Method</p>
+      <h2>How the numbers were produced</h2>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Chronological splits</h3><p>Earliest 70% trains, next 10% validates, latest 20% tests. Test sessions that repeat a training sequence are removed for the primary results.</p></div>
+      <div class="card"><h3>Settings on validation only</h3><p>Each detector starts at its published default (DeepLog g = 9, P(anomaly) ≥ 0.5); validation may only make it stricter.</p></div>
+      <div class="card"><h3>Honest uncertainty</h3><p>Three seeds, 1,000 stratified bootstrap resamples. One model "beats" another only when the paired interval excludes zero.</p></div>
+      <div class="card"><h3>Detectors</h3><p>DeepLog (LSTM, semi-supervised), LogRobust (attention Bi-LSTM on FastText + TF-IDF vectors) and a NeuralLog-style transformer on frozen BERT vectors.</p></div>
+      <div class="card"><h3>Local LLM</h3><p>Qwen3-4B-Instruct-2507 run inside Colab with greedy decoding and cached answers, for both parsing and triage.</p></div>
+      <div class="card"><h3>Data</h3><p>Loghub HDFS_v1 (575k sessions) and BGL (47k windows); ATLASv2 Windows Sysmon process starts (65k items) for triage.</p></div>
+    </div>
+    <div class="card limits">
+      <h3>Limitations</h3>
+      <ul>
+        <li>Small validation splits that are not representative of the test periods.</li>
+        <li>38 test attacks on ATLASv2, so one attack is about 2.6 points of recall.</li>
+        <li>Synthetic alterations in the robustness test, not real software updates.</li>
+        <li>One 4B-parameter LLM for all parsing and triage results.</li>
+        <li>Explanation ratings by an LLM judge rather than human analysts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Every number on this page is read from the committed summary tables (<code>results/tables/</code>). Full write-up, deviations log and threats to validity are in the project report.</p>
+    <p class="muted">Datasets: Loghub (Zhu et al., ISSRE 2023), HDFS (Xu et al., SOSP 2009), ATLASv2 (Riddle, Westfall and Bates, 2023).</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

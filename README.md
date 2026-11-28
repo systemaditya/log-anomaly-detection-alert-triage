@@ -132,6 +132,10 @@ Notebooks 13 to 16 and 18 need a GPU, and a free Colab T4 is enough. Long runs a
 | BGL | window of 100 lines | 33,236 / 4,748 / 9,496 | 5,705 windows, 683 anomalies |
 | ATLASv2 Sysmon | process start | 60,986 / 2,342 / 2,160 | 38 attacks (hand-checked labels) |
 
+## Results dashboard
+
+[`web/`](web/) is a static results site (no build step, no dependencies) that presents every research question with interactive charts and tables. It reads only `web/data.json`, which `scripts/build_dashboard_data.py` builds from `results/tables/`; rerun that script whenever a table changes. To preview it locally, run `python -m http.server -d web 8000`. It deploys to Vercel as is: `vercel.json` serves the `web/` folder.
+
 ## Demo dashboard
 
 [`dashboard/`](dashboard/README.md) contains a Streamlit app built on the committed results. It shows the analyst review queue with the LLM's explanations, the RQ3 workload and recall, answer quality and flagged sessions. It can also triage live Sysmon events from Elastic, Wazuh or Splunk. Run it locally with `streamlit run dashboard/app.py`, or see [`dashboard/DEPLOY.md`](dashboard/DEPLOY.md) to host it.
