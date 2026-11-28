@@ -4,7 +4,7 @@ LLM- and transformer-driven anomaly detection in system logs, with ranked and ex
 
 **Authors:** Aditya Varma Dantuluri, Chinonso Hillary Ugwuanyi, Philip Owusu-Afriyie
 
-**Full write-up:** [report/final_report.md](report/final_report.md) · **Evaluation rules:** [docs/evaluation_protocol.md](docs/evaluation_protocol.md) · **Results tables:** [results/](results/README.md)
+**Live results dashboard:** [log-anomaly-detection-alert-triage.vercel.app](https://log-anomaly-detection-alert-triage.vercel.app) · **Full write-up:** [report/final_report.md](report/final_report.md) · **Evaluation rules:** [docs/evaluation_protocol.md](docs/evaluation_protocol.md) · **Results tables:** [results/](results/README.md)
 
 ---
 
@@ -134,7 +134,7 @@ Notebooks 13 to 16 and 18 need a GPU, and a free Colab T4 is enough. Long runs a
 
 ## Results dashboard
 
-[`web/`](web/) is a static results site (no build step, no dependencies) that presents every research question with interactive charts and tables. It reads only `web/data.json`, which `scripts/build_dashboard_data.py` builds from `results/tables/`; rerun that script whenever a table changes. To preview it locally, run `python -m http.server -d web 8000`. It deploys to Vercel as is: `vercel.json` serves the `web/` folder.
+**Live at [log-anomaly-detection-alert-triage.vercel.app](https://log-anomaly-detection-alert-triage.vercel.app).** [`web/`](web/) is a static results site (no build step, no dependencies) that presents every research question with interactive charts and tables. It reads only `web/data.json`, which `scripts/build_dashboard_data.py` builds from `results/tables/`; rerun that script whenever a table changes. To preview it locally, run `python -m http.server -d web 8000`. It deploys to Vercel as is: `vercel.json` serves the `web/` folder, and every push to `main` redeploys the live site.
 
 ## Demo dashboard
 
