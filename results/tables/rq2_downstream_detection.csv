@@ -1,0 +1,19 @@
+dataset,parser,model,analysis,f1_mean,f1_sd,auprc_mean,false_alarms_per_1k_mean,source
+BGL,Drain,DeepLog,primary,0.249,0.000,0.147,816.6,notebooks 06/08
+BGL,Mask,DeepLog,primary,0.251,0.000,0.159,814.0,notebook 14 (after D9 fix)
+BGL,LLM,DeepLog,primary,0.251,0.001,0.159,813.5,notebook 14 (after D9 fix)
+BGL,Drain,LogRobust,primary,0.930,0.008,0.964,8.3,notebooks 07/08
+BGL,Mask,LogRobust,primary,0.920,0.022,0.969,6.0,notebook 14 (after D9 fix)
+BGL,LLM,LogRobust,primary,0.915,0.013,0.952,5.0,notebook 14 (after D9 fix)
+HDFS,Drain,DeepLog,primary,0.675,0.090,0.648,177.5,notebooks 02/04
+HDFS,Mask,DeepLog,primary,0.716,0.039,0.672,65.2,notebook 14
+HDFS,LLM,DeepLog,primary,0.661,0.069,0.519,156.6,notebook 14
+HDFS,GroundTruth,DeepLog,primary,0.736,0.029,0.620,80.4,notebook 14
+HDFS,Drain,LogRobust,primary,0.497,0.130,0.714,150.9,notebooks 03/04
+HDFS,Mask,LogRobust,primary,0.664,0.024,0.871,5.3,notebook 14
+HDFS,LLM,LogRobust,primary,0.140,0.113,0.402,2.5,notebook 14
+HDFS,GroundTruth,LogRobust,primary,0.170,0.294,0.501,27.9,notebook 14
+HDFS,Drain,LogRobust+clip,sensitivity (D9),0.914,0.009,0.961,7.0,notebook 16
+HDFS,Mask,LogRobust+clip,sensitivity (D9),0.885,0.018,0.958,13.5,notebook 14 section 4
+HDFS,LLM,LogRobust+clip,sensitivity (D9),0.873,0.049,0.907,14.8,notebook 14 section 4
+HDFS,GroundTruth,LogRobust+clip,sensitivity (D9),0.858,0.092,0.931,49.6,notebook 14 section 4

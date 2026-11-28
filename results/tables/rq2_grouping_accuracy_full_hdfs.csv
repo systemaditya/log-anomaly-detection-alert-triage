@@ -1,0 +1,4 @@
+parser,lines,true_events,parser_events,grouping_accuracy,llm_calls_total,source
+Drain,11175629,29,48,0.8457,0,notebook 13
+Mask,11175629,29,46,0.9601,0,notebook 13
+LLM (Qwen3-4B),11175629,29,48,0.9990,48,notebook 13

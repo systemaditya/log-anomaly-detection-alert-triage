@@ -1,0 +1,8 @@
+split,measure,value,target,source
+test,answers,2160,,notebook 15
+test,retried_once_share,0.0097,,notebook 15
+test,parse_failure_after_retry_share,0.0074,< 0.01,notebook 15
+test,hallucination_rate,0.0135,,notebook 15
+test,valid_answers_without_evidence_share,0.0000,,notebook 15
+val,answers,2342,,notebook 15
+val,parse_failure_after_retry_share,0.0043,< 0.01,notebook 15

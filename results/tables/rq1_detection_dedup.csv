@@ -1,0 +1,9 @@
+dataset,model,parser,supervision,analysis,precision,precision_ci_low,precision_ci_high,recall,recall_ci_low,recall_ci_high,f1,f1_ci_low,f1_ci_high,auprc,auprc_ci_low,auprc_ci_high,false_alarms_per_1k,false_alarms_per_1k_ci_low,false_alarms_per_1k_ci_high,test_windows,test_anomalies,source
+HDFS,DeepLog,Drain,semi-supervised,primary,0.568,0.536,0.601,0.859,0.815,0.896,0.675,0.646,0.704,0.648,0.602,0.705,177.5,157.0,198.4,1011,198,notebook 04
+HDFS,LogRobust,Drain,supervised,primary,0.539,0.503,0.574,0.507,0.446,0.569,0.497,0.450,0.542,0.714,0.678,0.752,150.9,134.5,168.9,1011,198,notebook 04
+HDFS,Transformer,none,supervised,primary,0.987,0.973,0.997,0.835,0.803,0.865,0.895,0.873,0.917,0.918,0.901,0.935,2.9,0.8,5.7,1011,198,notebook 10 (second run; D4)
+HDFS,LogRobust+clip,Drain,supervised,sensitivity (D7),0.968,0.948,0.985,0.865,0.818,0.907,0.914,0.884,0.937,0.961,0.945,0.975,7.0,3.3,11.5,1011,198,notebook 16
+HDFS,Transformer+clip,none,supervised,sensitivity (D7),0.991,0.983,0.998,0.965,0.938,0.987,0.978,0.963,0.990,0.992,0.983,0.998,2.1,0.4,4.1,1011,198,notebook 16
+BGL,DeepLog,Drain,semi-supervised,primary,0.142,,,0.997,,,0.249,0.247,0.252,0.147,0.140,0.156,816.6,805.7,827.6,5705,683,notebook 08
+BGL,LogRobust,Drain,supervised,primary,0.938,,,0.923,,,0.930,0.919,0.943,0.964,0.955,0.973,8.3,5.9,10.8,5705,683,notebook 08
+BGL,Transformer,none,supervised,primary,0.957,,,0.951,,,0.954,0.943,0.964,0.981,0.974,0.987,5.8,4.1,7.7,5705,683,notebook 11

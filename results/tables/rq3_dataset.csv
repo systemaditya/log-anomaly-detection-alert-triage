@@ -1,0 +1,4 @@
+split,items,attacks_original,attacks_hand_checked,attack_runs,period_utc,source
+train,60986,28,18,"s1, s2, s3",2022-07-15 13:07 to 2022-07-19 15:29,notebooks 12 and 15
+val,2342,26,20,"m1, m2, m3",2022-07-19 15:30 to 20:41,notebooks 12 and 15
+test,2160,58,38,"m4, m5, m6, s4",2022-07-19 22:30 to 2022-07-20 01:05,notebooks 12 and 15

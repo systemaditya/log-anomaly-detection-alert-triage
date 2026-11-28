@@ -1,0 +1,4 @@
+rater_type,criterion,items,mean_rater_a,mean_rater_b,kappa,kappa_quadratic,exact_agreement,source
+"LLM judge (two independent model passes, not human)",grounded,60,3.7833,4.05,0.3724,0.7599,0.6667,rating sheet of notebook 15; scored 2026-11-28 (D10)
+"LLM judge (two independent model passes, not human)",correct,60,4.05,4.0667,0.6754,0.9125,0.7833,rating sheet of notebook 15; scored 2026-11-28 (D10)
+"LLM judge (two independent model passes, not human)",actionable,60,3.1333,2.9667,0.1741,0.5778,0.4333,rating sheet of notebook 15; scored 2026-11-28 (D10)

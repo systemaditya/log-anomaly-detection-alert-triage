@@ -1,0 +1,7 @@
+dataset,parser,true_templates,parser_templates,grouping_accuracy,parsing_accuracy,parsing_accuracy_strict,seconds_per_1k_lines,llm_calls_per_1k_lines,source
+HDFS,Drain,14,16,0.9975,0.9990,0.000,0.018,0,notebook 09
+HDFS,Mask,14,,1.0000,1.0000,0.000,0.020,0,notebook 13
+HDFS,LLM (Qwen3-4B),14,,1.0000,1.0000,0.720,11.4,7.0,notebook 13
+BGL,Drain,120,109,0.9640,0.8055,0.341,0.005,0,notebook 09
+BGL,Mask,120,,0.9575,0.9340,0.375,0.009,0,notebook 13 (after D9 fix)
+BGL,LLM (Qwen3-4B),120,,0.9880,0.8650,0.383,92.1,56.0,notebook 13 (after D9 fix)

@@ -1,0 +1,9 @@
+rq,measure,status,note
+RQ1,"precision, recall, F1, AUPRC, false alarms per 1,000 with bootstrap CIs",done,notebooks 04 08 10 11 16
+RQ1/RQ2,"robustness: F1 drop with 5%, 10% and 20% of test events altered",done,notebook 18 (run 2026-11-18); robustness_f1_drop.csv and robustness_paired_f1.csv
+RQ2,grouping and parsing accuracy on 2000-line samples and full HDFS,done,notebooks 09 and 13
+RQ2,downstream detection per parser,done,notebook 14 (rerun after D9)
+RQ3,workload at the 95%-of-val-attacks cutoff with CIs and paired differences,done,notebook 15
+RQ3,parse failure and hallucination rates,done,notebook 15
+RQ3,ATT&CK technique match,dropped,ATLASv2 labels are binary (D5); techniques recorded not scored
+RQ3,"blind 1-5 ratings (grounded, correct, actionable) with Cohen's kappa",replaced (D10),no human ratings; two blind LLM-judge passes scored the 60-item sheet (rq3_explanation_ratings.csv)

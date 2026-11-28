@@ -1,0 +1,7 @@
+ranking,share_at_recall_0.90,share_at_recall_0.95,share_at_recall_1.00,note,source
+llm,1.0000,1.0000,1.0000,descriptive only; read from the test curve and never a cutoff,notebook 15
+llm+detector,0.9005,0.9079,0.9079,descriptive only; read from the test curve and never a cutoff,notebook 15
+detector,0.0713,0.0801,0.0801,descriptive only; read from the test curve and never a cutoff,notebook 15
+severity_rule,1.0000,1.0000,1.0000,descriptive only; read from the test curve and never a cutoff,notebook 15
+time_order,0.9606,0.9676,0.9681,descriptive only; read from the test curve and never a cutoff,notebook 15
+random (mean of 100),0.8979,0.9476,0.9741,descriptive only; read from the test curve and never a cutoff,notebook 15

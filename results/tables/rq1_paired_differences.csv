@@ -1,0 +1,21 @@
+dataset,test_set,a,b,metric,difference,ci_low,ci_high,verdict,analysis,source
+BGL,dedup,Transformer,LogRobust,f1,0.024,0.013,0.035,Transformer,primary,notebook 11
+BGL,dedup,Transformer,LogRobust,auprc,0.017,0.008,0.026,Transformer,primary,notebook 11
+BGL,dedup,Transformer,LogRobust,false_alarms_per_1k,-2.5,-4.7,-0.2,Transformer,primary,notebook 11
+BGL,full,Transformer,LogRobust,auprc,0.008,-0.001,0.016,no clear difference,primary,notebook 11
+BGL,dedup,Transformer,DeepLog,recall,-0.046,-0.063,-0.032,DeepLog,primary,notebook 11
+HDFS,dedup,Transformer,LogRobust,f1,0.398,0.359,0.439,Transformer,primary,notebook 10
+HDFS,dedup,Transformer,LogRobust,auprc,0.203,0.172,0.236,Transformer,primary,notebook 10
+HDFS,dedup,Transformer,LogRobust,false_alarms_per_1k,-148,-166,-131,Transformer,primary,notebook 10
+HDFS,dedup,Transformer,DeepLog,f1,0.220,0.181,0.259,Transformer,primary,notebook 10
+HDFS,dedup,Transformer,DeepLog,auprc,0.270,0.210,0.321,Transformer,primary,notebook 10
+HDFS,dedup,Transformer,DeepLog,recall,-0.024,-0.074,0.035,no clear difference,primary,notebook 10
+HDFS,dedup,Transformer+clip,LogRobust+clip,precision,0.0234,0.0042,0.0441,Transformer+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer+clip,LogRobust+clip,recall,0.0993,0.0623,0.1414,Transformer+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer+clip,LogRobust+clip,f1,0.0641,0.0411,0.0916,Transformer+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer+clip,LogRobust+clip,auprc,0.0304,0.0146,0.0476,Transformer+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer+clip,LogRobust+clip,false_alarms_per_1k,-4.92,-9.84,-0.41,Transformer+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer,LogRobust+clip,f1,-0.0185,-0.0474,0.0132,no clear difference,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer,LogRobust+clip,auprc,-0.0436,-0.0661,-0.0203,LogRobust+clip,sensitivity (D7),notebook 16
+HDFS,dedup,LogRobust+clip,LogRobust,f1,0.4163,0.3634,0.4690,LogRobust+clip,sensitivity (D7),notebook 16
+HDFS,dedup,Transformer+clip,Transformer,f1,0.0826,0.0614,0.1042,Transformer+clip,sensitivity (D7),notebook 16

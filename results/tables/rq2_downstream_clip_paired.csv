@@ -1,0 +1,10 @@
+a,b,metric,difference,ci_low,ci_high,verdict,source
+Mask+clip,Drain+clip,f1,-0.029,-0.051,-0.007,Drain+clip,notebook 14 section 4
+LLM+clip,Drain+clip,f1,-0.041,-0.062,-0.018,Drain+clip,notebook 14 section 4
+GroundTruth+clip,Drain+clip,f1,-0.055,-0.075,-0.034,Drain+clip,notebook 14 section 4
+LLM+clip,Mask+clip,f1,-0.012,-0.032,0.009,no clear difference,notebook 14 section 4
+LLM+clip,Mask+clip,auprc,-0.051,-0.074,-0.025,Mask+clip,notebook 14 section 4
+GroundTruth+clip,Drain+clip,false_alarms_per_1k,42.6,32.8,52.9,Drain+clip,notebook 14 section 4
+Mask+clip,Mask,f1,0.221,0.170,0.275,Mask+clip,notebook 14 section 4
+LLM+clip,LLM,f1,0.733,0.685,0.783,LLM+clip,notebook 14 section 4
+GroundTruth+clip,GroundTruth,f1,0.688,0.656,0.720,GroundTruth+clip,notebook 14 section 4

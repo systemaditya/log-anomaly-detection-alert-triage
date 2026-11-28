@@ -1,0 +1,9 @@
+a,b,metric,difference,ci_low,ci_high,clear,source
+llm,llm+detector,recall,0.4474,0.2895,0.6053,True,notebook 15
+llm,llm+detector,share_reviewed,0.9866,0.9824,0.9903,True,notebook 15
+llm,detector,recall,0.4737,0.3158,0.6316,True,notebook 15
+llm,detector,share_reviewed,0.9889,0.9856,0.9921,True,notebook 15
+llm,severity_rule,recall,0.0000,0.0000,0.0000,False,notebook 15
+llm,severity_rule,share_reviewed,0.0000,0.0000,0.0000,False,notebook 15
+llm,time_order,recall,0.2368,0.1053,0.3947,True,notebook 15
+llm,time_order,share_reviewed,0.0486,0.0403,0.0583,True,notebook 15
