@@ -1,0 +1,27 @@
+# Datasets and generated data never go in git: they live in the shared Google Drive folder
+/data/
+*.zip
+*.parquet
+*.log
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+demo_data/
+
+# Streamlit secrets (keys and tokens)
+.streamlit/secrets.toml

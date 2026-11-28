@@ -1,0 +1,8 @@
+# Core (already installed on Google Colab and Kaggle)
+pandas>=2.0
+pyarrow>=12
+numpy
+torch  # preinstalled on Colab; DeepLog and later models
+transformers  # preinstalled on Colab; BERT message vectors for the transformer
+# Development
+pytest

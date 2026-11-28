@@ -1,0 +1,29 @@
+# Runs the unit tests on every pull request and on every push to main.
+# CPU-only PyTorch keeps the install small; no data, GPU or model download is needed by the
+# tests (the BERT tests build a tiny random BERT).
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"  # the Python version on Google Colab
+          cache: pip
+      - name: Install CPU-only PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install the project, pytest and transformers
+        run: pip install -e ".[dev,bert,triage]"
+      - name: Run the tests
+        run: pytest -q

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logtriage"
+version = "0.1.0"
+description = "Contextual log anomaly detection and LLM alert triage (OTU MITS G6)"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "pyarrow>=12", "numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+models = ["torch>=2.0"]
+bert = ["transformers>=4.40"]  # the transformer's BERT message vectors
+llm = ["transformers>=4.51"]   # Qwen3, the local LLM of the LLM parser and triage (protocol §6)
+triage = ["scikit-learn"]      # the triage detector baseline and the kappa check in its tests
+live = ["requests"]            # pulling Sysmon events from a SIEM and calling an LLM endpoint (dashboard)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
