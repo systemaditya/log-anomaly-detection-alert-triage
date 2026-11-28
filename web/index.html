@@ -17,6 +17,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#overview"><span class="logo" aria-hidden="true"></span>Log Anomaly Detection <span class="muted">&amp; Alert Triage</span></a>
     <nav aria-label="Sections">
+      <a href="#architecture">Architecture</a>
       <a href="#rq1">Detection</a>
       <a href="#rq2">Parsing</a>
       <a href="#rq3">Triage</a>
@@ -41,6 +42,216 @@
       <li><span class="step-n">2</span><div><b>Detect</b><span>Score sessions with DeepLog, LogRobust or a parser-free transformer</span><em>RQ1</em></div></li>
       <li><span class="step-n">3</span><div><b>Triage</b><span>Rank Sysmon events for an analyst and explain each one with the LLM</span><em>RQ3</em></div></li>
     </ol>
+  </div>
+</section>
+
+<section id="architecture" class="block">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Architecture</p>
+      <h2>How the pipeline and the models fit together</h2>
+      <p class="answer">Two paths lead to a session score: parsed event sequences for DeepLog and LogRobust, or raw messages through frozen BERT for the transformer. Triage ranks Windows Sysmon events with the local LLM, a text detector, or both, and cuts each ranking at a threshold fixed on validation.</p>
+    </div>
+    <figure class="card">
+      <figcaption>System architecture</figcaption>
+      <div class="scrollx diagram-wrap">
+<svg class="diagram" viewBox="0 0 1140 560" role="img" aria-label="Architecture: raw HDFS and BGL logs are parsed into event sequences for DeepLog and LogRobust, or turned into frozen BERT vectors for the transformer, giving a per-session anomaly score that is evaluated on chronological splits. ATLASv2 Sysmon events are scored by the local LLM and by a text detector, combined into rankings, cut at a threshold set on validation, and become a ranked, explained review queue.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<text class="dg-lane" x="0" y="18">DETECTION · RQ1 AND RQ2</text>
+<rect class="dg-box" x="0" y="135" width="140" height="76" rx="10"/>
+<text class="dg-t" x="70.0" y="170.0" text-anchor="middle">Raw log lines</text>
+<text class="dg-s" x="70.0" y="187.0" text-anchor="middle">HDFS, BGL (Loghub)</text>
+<rect class="dg-box" x="190" y="50" width="180" height="76" rx="10"/>
+<text class="dg-t" x="280.0" y="85.0" text-anchor="middle">Parse to templates</text>
+<text class="dg-s" x="280.0" y="102.0" text-anchor="middle">Drain · digit mask · LLM</text>
+<rect class="dg-box" x="420" y="50" width="160" height="76" rx="10"/>
+<text class="dg-t" x="500.0" y="85.0" text-anchor="middle">Event sequences</text>
+<text class="dg-s" x="500.0" y="102.0" text-anchor="middle">one per session</text>
+<rect class="dg-box dg-accent" x="630" y="40" width="190" height="46" rx="10" style="stroke:var(--c1)"/>
+<rect x="630" y="50" width="4" height="26" rx="2" style="fill:var(--c1)"/>
+<text class="dg-t" x="725.0" y="67.0" text-anchor="middle">DeepLog</text>
+<rect class="dg-box dg-accent" x="630" y="96" width="190" height="46" rx="10" style="stroke:var(--c2)"/>
+<rect x="630" y="106" width="4" height="26" rx="2" style="fill:var(--c2)"/>
+<text class="dg-t" x="725.0" y="123.0" text-anchor="middle">LogRobust</text>
+<rect class="dg-box" x="190" y="220" width="180" height="76" rx="10"/>
+<text class="dg-t" x="280.0" y="255.0" text-anchor="middle">Drop digit tokens</text>
+<text class="dg-s" x="280.0" y="272.0" text-anchor="middle">no parser, fixed rule</text>
+<rect class="dg-box" x="420" y="220" width="160" height="76" rx="10"/>
+<text class="dg-t" x="500.0" y="255.0" text-anchor="middle">Frozen BERT</text>
+<text class="dg-s" x="500.0" y="272.0" text-anchor="middle">768 numbers per line</text>
+<rect class="dg-box dg-accent" x="630" y="228" width="190" height="60" rx="10" style="stroke:var(--c3)"/>
+<rect x="630" y="238" width="4" height="40" rx="2" style="fill:var(--c3)"/>
+<text class="dg-t" x="725.0" y="255.0" text-anchor="middle">Transformer</text>
+<text class="dg-s" x="725.0" y="272.0" text-anchor="middle">2 encoder layers</text>
+<rect class="dg-box" x="870" y="135" width="120" height="76" rx="10"/>
+<text class="dg-t" x="930.0" y="170.0" text-anchor="middle">P(anomaly)</text>
+<text class="dg-s" x="930.0" y="187.0" text-anchor="middle">per session</text>
+<rect class="dg-box" x="1030" y="120" width="110" height="106" rx="10"/>
+<text class="dg-t" x="1085.0" y="177.0" text-anchor="middle">Evaluate</text>
+<text class="dg-s" x="1085" y="196" text-anchor="middle">threshold on val</text><text class="dg-s" x="1085" y="212" text-anchor="middle">bootstrap CIs</text>
+<polyline class="dg-line" points="140,160 165,160 165,88 188,88" marker-end="url(#a)"/>
+<text class="dg-l" x="160" y="80" text-anchor="end">lines</text>
+<polyline class="dg-line" points="140,186 165,186 165,258 188,258" marker-end="url(#a)"/>
+<text class="dg-l" x="160" y="280" text-anchor="end">messages</text>
+<polyline class="dg-line" points="370,88 418,88" marker-end="url(#a)"/>
+<polyline class="dg-line" points="580,88 605,88 605,63 628,63" marker-end="url(#a)"/>
+<polyline class="dg-line" points="605,88 605,119 628,119" marker-end="url(#a)"/>
+<polyline class="dg-line" points="370,258 418,258" marker-end="url(#a)"/>
+<polyline class="dg-line" points="580,258 628,258" marker-end="url(#a)"/>
+<polyline class="dg-line" points="820,63 845,63 845,160 868,160" marker-end="url(#a)"/>
+<polyline class="dg-line" points="820,119 845,119" marker-end="url(#a)"/>
+<polyline class="dg-line" points="820,258 845,258 845,186 868,186" marker-end="url(#a)"/>
+<polyline class="dg-line" points="990,173 1028,173" marker-end="url(#a)"/>
+<line class="dg-sep" x1="0" x2="1140" y1="330" y2="330"/>
+<text class="dg-lane" x="0" y="362">TRIAGE · RQ3</text>
+<rect class="dg-box" x="0" y="430" width="140" height="76" rx="10"/>
+<text class="dg-t" x="70.0" y="465.0" text-anchor="middle">Sysmon events</text>
+<text class="dg-s" x="70.0" y="482.0" text-anchor="middle">ATLASv2 process starts</text>
+<rect class="dg-box dg-accent" x="190" y="380" width="180" height="76" rx="10" style="stroke:var(--c3)"/>
+<rect x="190" y="390" width="4" height="56" rx="2" style="fill:var(--c3)"/>
+<text class="dg-t" x="280.0" y="415.0" text-anchor="middle">Local LLM</text>
+<text class="dg-s" x="280.0" y="432.0" text-anchor="middle">Qwen3-4B, JSON answer</text>
+<rect class="dg-box dg-accent" x="190" y="474" width="180" height="76" rx="10" style="stroke:var(--c1)"/>
+<rect x="190" y="484" width="4" height="56" rx="2" style="fill:var(--c1)"/>
+<text class="dg-t" x="280.0" y="509.0" text-anchor="middle">Text detector</text>
+<text class="dg-s" x="280.0" y="526.0" text-anchor="middle">char n-grams + logistic reg.</text>
+<rect class="dg-box" x="420" y="430" width="160" height="76" rx="10"/>
+<text class="dg-t" x="500.0" y="465.0" text-anchor="middle">Rankings</text>
+<text class="dg-s" x="500.0" y="482.0" text-anchor="middle">LLM · detector · both</text>
+<rect class="dg-box" x="630" y="430" width="190" height="76" rx="10"/>
+<text class="dg-t" x="725.0" y="465.0" text-anchor="middle">Cutoff set on val</text>
+<text class="dg-s" x="725.0" y="482.0" text-anchor="middle">keeps 95% of val attacks</text>
+<rect class="dg-box" x="870" y="430" width="120" height="76" rx="10"/>
+<text class="dg-t" x="930.0" y="465.0" text-anchor="middle">Review queue</text>
+<text class="dg-s" x="930.0" y="482.0" text-anchor="middle">ranked + explained</text>
+<rect class="dg-box" x="1030" y="430" width="110" height="76" rx="10"/>
+<text class="dg-t" x="1085.0" y="465.0" text-anchor="middle">Analyst</text>
+<text class="dg-s" x="1085.0" y="482.0" text-anchor="middle">dashboard</text>
+<polyline class="dg-line" points="140,455 165,455 165,418 188,418" marker-end="url(#a)"/>
+<text class="dg-l" x="160" y="410" text-anchor="end">fields shown</text>
+<polyline class="dg-line" points="140,481 165,481 165,512 188,512" marker-end="url(#a)"/>
+<polyline class="dg-line" points="370,418 395,418 395,455 418,455" marker-end="url(#a)"/>
+<text class="dg-l" x="376" y="408" text-anchor="start">severity</text>
+<polyline class="dg-line" points="370,512 395,512 395,481 418,481" marker-end="url(#a)"/>
+<text class="dg-l" x="376" y="530" text-anchor="start">P(attack)</text>
+<polyline class="dg-line" points="580,468 628,468" marker-end="url(#a)"/>
+<polyline class="dg-line" points="820,468 868,468" marker-end="url(#a)"/>
+<text class="dg-l" x="844" y="460" text-anchor="middle">on test</text>
+<polyline class="dg-line" points="990,468 1028,468" marker-end="url(#a)"/>
+</svg>
+      </div>
+      <p class="note">Coloured edges mark the models compared in RQ1 and the triage scorers in RQ3. Each stage is its own notebook that saves its outputs, so any stage can be rerun alone.</p>
+    </figure>
+    <div class="grid2 spaced">
+      <figure class="card model">
+        <figcaption><i style="background:var(--c1)"></i>DeepLog</figcaption>
+        <svg class="diagram" viewBox="0 0 440 338" role="img" aria-label="DeepLog: Last 10 event IDs, then Embedding, then LSTM, 2 layers, then Softmax over event types, then Next event in the top g?">
+<defs><marker id="dl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-box" x="2" y="4" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="26.0" text-anchor="middle">Last 10 event IDs</text>
+<text class="dg-s" x="220.0" y="43.0" text-anchor="middle">sliding window, h = 10</text>
+<polyline class="dg-line" points="220.0,54 220.0,72" marker-end="url(#dl)"/>
+<rect class="dg-box" x="2" y="74" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="96.0" text-anchor="middle">Embedding</text>
+<text class="dg-s" x="220.0" y="113.0" text-anchor="middle">32 numbers per event</text>
+<polyline class="dg-line" points="220.0,124 220.0,142" marker-end="url(#dl)"/>
+<rect class="dg-box" x="2" y="144" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="166.0" text-anchor="middle">LSTM, 2 layers</text>
+<text class="dg-s" x="220.0" y="183.0" text-anchor="middle">64 hidden units</text>
+<polyline class="dg-line" points="220.0,194 220.0,212" marker-end="url(#dl)"/>
+<rect class="dg-box" x="2" y="214" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="236.0" text-anchor="middle">Softmax over event types</text>
+<text class="dg-s" x="220.0" y="253.0" text-anchor="middle">probability of each next event</text>
+<polyline class="dg-line" points="220.0,264 220.0,282" marker-end="url(#dl)"/>
+<rect class="dg-box dg-accent" x="2" y="284" width="436" height="50" rx="10" style="stroke:var(--c1)"/>
+<rect x="2" y="294" width="4" height="30" rx="2" style="fill:var(--c1)"/>
+<text class="dg-t" x="220.0" y="306.0" text-anchor="middle">Next event in the top g?</text>
+<text class="dg-s" x="220.0" y="323.0" text-anchor="middle">no: flag session (g starts at 9)</text>
+</svg>
+        <p class="note">Semi-supervised: trained on normal sessions only.</p>
+      </figure>
+      <figure class="card model">
+        <figcaption><i style="background:var(--c2)"></i>LogRobust</figcaption>
+        <svg class="diagram" viewBox="0 0 440 338" role="img" aria-label="LogRobust: Session of templates, then Template vectors, then Bi-LSTM, 2 layers, then Attention pooling, then P(anomaly)">
+<defs><marker id="lr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-box" x="2" y="4" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="26.0" text-anchor="middle">Session of templates</text>
+<text class="dg-s" x="220.0" y="43.0" text-anchor="middle">event IDs from the parser</text>
+<polyline class="dg-line" points="220.0,54 220.0,72" marker-end="url(#lr)"/>
+<rect class="dg-box" x="2" y="74" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="96.0" text-anchor="middle">Template vectors</text>
+<text class="dg-s" x="220.0" y="113.0" text-anchor="middle">FastText 300-d, TF-IDF weighted</text>
+<polyline class="dg-line" points="220.0,124 220.0,142" marker-end="url(#lr)"/>
+<rect class="dg-box" x="2" y="144" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="166.0" text-anchor="middle">Bi-LSTM, 2 layers</text>
+<text class="dg-s" x="220.0" y="183.0" text-anchor="middle">128 units each direction</text>
+<polyline class="dg-line" points="220.0,194 220.0,212" marker-end="url(#lr)"/>
+<rect class="dg-box" x="2" y="214" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="236.0" text-anchor="middle">Attention pooling</text>
+<text class="dg-s" x="220.0" y="253.0" text-anchor="middle">one weight per event</text>
+<polyline class="dg-line" points="220.0,264 220.0,282" marker-end="url(#lr)"/>
+<rect class="dg-box dg-accent" x="2" y="284" width="436" height="50" rx="10" style="stroke:var(--c2)"/>
+<rect x="2" y="294" width="4" height="30" rx="2" style="fill:var(--c2)"/>
+<text class="dg-t" x="220.0" y="306.0" text-anchor="middle">P(anomaly)</text>
+<text class="dg-s" x="220.0" y="323.0" text-anchor="middle">linear layer, 2 classes</text>
+</svg>
+        <p class="note">Supervised: trained on normal and anomalous sessions.</p>
+      </figure>
+      <figure class="card model">
+        <figcaption><i style="background:var(--c3)"></i>Transformer</figcaption>
+        <svg class="diagram" viewBox="0 0 440 338" role="img" aria-label="Transformer: Raw lines of a session, then Frozen BERT, then Projection + positions, then Encoder, 2 layers, then Attention pooling">
+<defs><marker id="tf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-box" x="2" y="4" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="26.0" text-anchor="middle">Raw lines of a session</text>
+<text class="dg-s" x="220.0" y="43.0" text-anchor="middle">digit tokens dropped</text>
+<polyline class="dg-line" points="220.0,54 220.0,72" marker-end="url(#tf)"/>
+<rect class="dg-box" x="2" y="74" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="96.0" text-anchor="middle">Frozen BERT</text>
+<text class="dg-s" x="220.0" y="113.0" text-anchor="middle">bert-base-uncased, 768-d</text>
+<polyline class="dg-line" points="220.0,124 220.0,142" marker-end="url(#tf)"/>
+<rect class="dg-box" x="2" y="144" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="166.0" text-anchor="middle">Projection + positions</text>
+<text class="dg-s" x="220.0" y="183.0" text-anchor="middle">128-d, sinusoidal</text>
+<polyline class="dg-line" points="220.0,194 220.0,212" marker-end="url(#tf)"/>
+<rect class="dg-box" x="2" y="214" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="236.0" text-anchor="middle">Encoder, 2 layers</text>
+<text class="dg-s" x="220.0" y="253.0" text-anchor="middle">4 heads, pre-norm</text>
+<polyline class="dg-line" points="220.0,264 220.0,282" marker-end="url(#tf)"/>
+<rect class="dg-box dg-accent" x="2" y="284" width="436" height="50" rx="10" style="stroke:var(--c3)"/>
+<rect x="2" y="294" width="4" height="30" rx="2" style="fill:var(--c3)"/>
+<text class="dg-t" x="220.0" y="306.0" text-anchor="middle">Attention pooling</text>
+<text class="dg-s" x="220.0" y="323.0" text-anchor="middle">then P(anomaly)</text>
+</svg>
+        <p class="note">Supervised, parser-free, in the style of NeuralLog.</p>
+      </figure>
+      <figure class="card model">
+        <figcaption><i style="background:var(--c3)"></i>LLM triage</figcaption>
+        <svg class="diagram" viewBox="0 0 440 338" role="img" aria-label="LLM triage: Sysmon process start, then Qwen3-4B, local, then JSON answer, then Answer checks, then Severity ranking">
+<defs><marker id="lt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-box" x="2" y="4" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="26.0" text-anchor="middle">Sysmon process start</text>
+<text class="dg-s" x="220.0" y="43.0" text-anchor="middle">process, command line, parent, user</text>
+<polyline class="dg-line" points="220.0,54 220.0,72" marker-end="url(#lt)"/>
+<rect class="dg-box" x="2" y="74" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="96.0" text-anchor="middle">Qwen3-4B, local</text>
+<text class="dg-s" x="220.0" y="113.0" text-anchor="middle">greedy decoding</text>
+<polyline class="dg-line" points="220.0,124 220.0,142" marker-end="url(#lt)"/>
+<rect class="dg-box" x="2" y="144" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="166.0" text-anchor="middle">JSON answer</text>
+<text class="dg-s" x="220.0" y="183.0" text-anchor="middle">severity 0-100, explanation, evidence</text>
+<polyline class="dg-line" points="220.0,194 220.0,212" marker-end="url(#lt)"/>
+<rect class="dg-box" x="2" y="214" width="436" height="50" rx="10"/>
+<text class="dg-t" x="220.0" y="236.0" text-anchor="middle">Answer checks</text>
+<text class="dg-s" x="220.0" y="253.0" text-anchor="middle">retry once; evidence must be in event</text>
+<polyline class="dg-line" points="220.0,264 220.0,282" marker-end="url(#lt)"/>
+<rect class="dg-box dg-accent" x="2" y="284" width="436" height="50" rx="10" style="stroke:var(--c3)"/>
+<rect x="2" y="294" width="4" height="30" rx="2" style="fill:var(--c3)"/>
+<text class="dg-t" x="220.0" y="306.0" text-anchor="middle">Severity ranking</text>
+<text class="dg-s" x="220.0" y="323.0" text-anchor="middle">cutoff set on validation</text>
+</svg>
+        <p class="note">No training: one prompt per event, answers cached.</p>
+      </figure>
+    </div>
   </div>
 </section>
 

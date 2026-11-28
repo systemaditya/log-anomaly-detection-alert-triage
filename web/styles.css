@@ -109,6 +109,23 @@ figcaption, .mini-h { font-weight: 600; color: var(--ink); font-size: 15px; marg
 .pipeline b { color: var(--ink); font-size: 15px; }
 .pipeline em { font: 600 11px/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .08em; color: var(--accent); margin-top: 4px; }
 
+/* diagrams */
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.diagram-wrap svg { min-width: 760px; }
+svg.diagram { width: 100%; height: auto; display: block; color: var(--muted); }
+svg.diagram .dg-box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+svg.diagram .dg-accent { stroke-width: 1.5; }
+svg.diagram .dg-t { fill: var(--ink); font: 600 13px Inter, system-ui, sans-serif; }
+svg.diagram .dg-s { fill: var(--muted); font: 11.5px Inter, system-ui, sans-serif; }
+svg.diagram .dg-l { fill: var(--muted); font: 500 11px "JetBrains Mono", ui-monospace, monospace; }
+svg.diagram .dg-lane { fill: var(--accent); font: 600 11px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em; }
+svg.diagram .dg-line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+svg.diagram .dg-head { fill: currentColor; }
+svg.diagram .dg-sep { stroke: var(--line); }
+.model figcaption { display: flex; align-items: center; gap: 8px; }
+.model figcaption i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.card .diagram-wrap { margin: 0 -4px; }
+
 /* status list */
 .status { list-style: none; margin: 0; padding: 0; }
 .status li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -161,9 +178,11 @@ tr.best td { color: var(--ink); font-weight: 600; }
 .foot { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 14px; }
 .foot p { margin: 4px 0; }
 
+@media (max-width: 1100px) { .grid4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .grid2, .grid2.wide-left, .grid3 { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
   .top-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 6px; }
   nav { order: 3; width: 100%; margin-left: 0; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
@@ -181,6 +200,7 @@ tr.best td { color: var(--ink); font-weight: 600; }
 }
 @media (max-width: 480px) {
   .status li { grid-template-columns: 1fr; gap: 2px; }
+  .grid4 { grid-template-columns: 1fr; }
   .wrap { padding: 0 16px; }
   .kpi .v { font-size: 28px; }
   .hero { padding-top: 40px; }
