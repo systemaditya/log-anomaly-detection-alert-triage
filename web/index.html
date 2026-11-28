@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Cpath d='M6 20h5l3-9 4 13 3-7h5' fill='none' stroke='%23F0A272' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#rq1">Skip to results</a>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#overview"><span class="logo" aria-hidden="true"></span>Log Anomaly Detection <span class="muted">&amp; Alert Triage</span></a>
@@ -20,9 +21,10 @@
       <a href="#rq2">Parsing</a>
       <a href="#rq3">Triage</a>
       <a href="#robustness">Robustness</a>
+      <a href="#data">Data</a>
       <a href="#method">Method</a>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -34,6 +36,11 @@
     <p class="lede">One pipeline from raw system logs to ranked, explained security alerts, evaluated under a protocol fixed before the experiments: chronological splits, deduplicated test sets, three seeds and paired 95% bootstrap intervals.</p>
     <p class="authors">Aditya Varma Dantuluri · Chinonso Hillary Ugwuanyi · Philip Owusu-Afriyie</p>
     <div class="kpis" id="kpis"></div>
+    <ol class="pipeline" aria-label="Pipeline">
+      <li><span class="step-n">1</span><div><b>Parse</b><span>Raw log lines to event templates: Drain, digit mask or a local LLM</span><em>RQ2</em></div></li>
+      <li><span class="step-n">2</span><div><b>Detect</b><span>Score sessions with DeepLog, LogRobust or a parser-free transformer</span><em>RQ1</em></div></li>
+      <li><span class="step-n">3</span><div><b>Triage</b><span>Rank Sysmon events for an analyst and explain each one with the LLM</span><em>RQ3</em></div></li>
+    </ol>
   </div>
 </section>
 
@@ -51,7 +58,14 @@
       <label class="check"><input type="checkbox" id="rq1-sens"> Show sensitivity runs</label>
     </div>
     <div class="grid2" id="rq1-charts"></div>
+    <figure class="card spaced">
+      <figcaption>Paired differences: transformer minus each baseline, same test items</figcaption>
+      <div id="rq1-paired"></div>
+      <div class="legend" id="rq1-paired-legend"></div>
+      <p class="note">A difference counts only when its 95% interval excludes zero. For false alarms, below zero is better.</p>
+    </figure>
     <details class="tablebox"><summary>Table: detection on the deduplicated test sets</summary><div id="rq1-table"></div></details>
+    <details class="tablebox"><summary>Table: paired differences</summary><div id="rq1-paired-table"></div></details>
   </div>
 </section>
 
@@ -79,6 +93,8 @@
         <p class="note">Seed mean ± one standard deviation.</p>
       </figure>
     </div>
+    <details class="tablebox"><summary>Table: grouping accuracy on all HDFS lines</summary><div id="rq2-group-table"></div></details>
+    <details class="tablebox"><summary>Table: downstream detection by parser</summary><div id="rq2-down-table"></div></details>
     <details class="tablebox"><summary>Table: parsing accuracy on Loghub's 2,000-line samples</summary><div id="rq2-table"></div></details>
   </div>
 </section>
@@ -106,7 +122,13 @@
         </div>
       </div>
     </div>
+    <figure class="card spaced">
+      <figcaption>In hindsight: share of test items each ranking needed to reach 95% recall</figcaption>
+      <div id="rq3-hindsight"></div>
+      <p class="note">Read from the test curve after the fact, so it is descriptive only and never a usable cutoff. It shows the detector ranking does order attacks well (8% of items for 95% recall); the cutoff picked on validation was what failed to transfer.</p>
+    </figure>
     <details class="tablebox"><summary>Table: triage results by ranking</summary><div id="rq3-table"></div></details>
+    <details class="tablebox"><summary>Table: workload needed on the test curve</summary><div id="rq3-curve-table"></div></details>
   </div>
 </section>
 
@@ -124,6 +146,28 @@
     </div>
     <div class="grid2" id="rob-charts"></div>
     <p class="note center">F1 drop = altered minus clean. Bands are paired 95% intervals. One draw of alterations (seed 0).</p>
+    <details class="tablebox"><summary>Table: F1 drop by detector, parser and altered share</summary><div id="rob-table"></div></details>
+  </div>
+</section>
+
+<section id="data" class="block alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Data and status</p>
+      <h2>What was measured, and on what</h2>
+      <p class="answer">Every planned measure was run, except one that was dropped and one that was replaced; both are recorded as deviations in the protocol.</p>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <p class="mini-h">Planned measures</p>
+        <ul class="status" id="status-list"></ul>
+      </div>
+      <div class="card">
+        <p class="mini-h">ATLASv2 triage data (RQ3)</p>
+        <div id="atlas-table" class="scrollx"></div>
+        <p class="note">Attack labels were hand-checked; "original" counts the dataset's own labels.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -157,7 +201,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Every number on this page is read from the committed summary tables (<code>results/tables/</code>). Full write-up, deviations log and threats to validity are in the project report.</p>
+    <p>Every number on this page is read from the committed summary tables (<code>results/tables/</code>). <a href="data.json" download="g6-results.json">Download all tables (JSON)</a>. Full write-up, deviations log and threats to validity are in the project report.</p>
     <p class="muted">Datasets: Loghub (Zhu et al., ISSRE 2023), HDFS (Xu et al., SOSP 2009), ATLASv2 (Riddle, Westfall and Bates, 2023).</p>
   </div>
 </footer>
