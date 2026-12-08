@@ -20,7 +20,7 @@ Numbers below are copied from the executed notebooks in this repository; the CSV
 Paired comparisons (notebook 11, Transformer minus the other model, same resamples):
 
 - **Transformer vs LogRobust:** the transformer is better on every `dedup` metric. F1 +0.024 [0.013, 0.035], AUPRC +0.017 [0.008, 0.026], false alarms −2.5 per 1,000 [−4.7, −0.2]. On `full`, AUPRC shows no clear difference (+0.008 [−0.001, 0.016]); the other metrics favour the transformer.
-- **Transformer vs DeepLog:** the transformer is better on precision, F1, AUPRC and false alarms; DeepLog has the higher recall (−0.046 [−0.063, −0.032]), because it flags almost every window with an unseen template (protocol §8).
+- **Transformer vs DeepLog:** the transformer is better on precision, F1 (+0.705 [0.694, 0.715]), AUPRC and false alarms; DeepLog has the higher recall (−0.046 [−0.063, −0.032]), because it flags almost every window with an unseen template (protocol §8).
 - **Drift (notebook 11, step 5):** 4,759 of the 5,705 `dedup` windows contain a message never seen in training. On those the transformer keeps precision 0.955 and recall 0.954 (7.1 false alarms per 1,000); on the other 946 windows precision is 1.000 and recall 0.893 (28 anomalies).
 
 ### HDFS, `dedup` (1,011 sessions, 198 anomalies)

@@ -4,6 +4,7 @@ BGL,dedup,Transformer,LogRobust,auprc,0.017,0.008,0.026,Transformer,primary,note
 BGL,dedup,Transformer,LogRobust,false_alarms_per_1k,-2.5,-4.7,-0.2,Transformer,primary,notebook 11
 BGL,full,Transformer,LogRobust,auprc,0.008,-0.001,0.016,no clear difference,primary,notebook 11
 BGL,dedup,Transformer,DeepLog,recall,-0.046,-0.063,-0.032,DeepLog,primary,notebook 11
+BGL,dedup,Transformer,DeepLog,f1,0.705,0.694,0.715,Transformer,primary,notebook 11
 HDFS,dedup,Transformer,LogRobust,f1,0.398,0.359,0.439,Transformer,primary,notebook 10
 HDFS,dedup,Transformer,LogRobust,auprc,0.203,0.172,0.236,Transformer,primary,notebook 10
 HDFS,dedup,Transformer,LogRobust,false_alarms_per_1k,-148,-166,-131,Transformer,primary,notebook 10
